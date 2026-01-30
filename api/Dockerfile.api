@@ -1,0 +1,12 @@
+# Dockerfile.api
+FROM node:20-alpine
+
+WORKDIR /app
+RUN npm install -g json-server
+
+# Copy your db.json into the image
+COPY db.json /data/db.json
+
+EXPOSE 8181
+
+CMD ["json-server", "--host", "0.0.0.0", "--watch", "/data/db.json", "--port", "8181"]
